@@ -694,6 +694,36 @@ textarea.input {
 }
 
 /* ── App shell (interior pages) ──────────────────────────── */
+.campus-ribbon {
+  background: linear-gradient(90deg, #0b1b3a 0%, #143272 50%, #0b1b3a 100%);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.22);
+  color: #dbeafe;
+}
+.campus-ribbon-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+.campus-ribbon-inner svg {
+  flex: none;
+  color: #93c5fd;
+}
+@media (min-width: 900px) {
+  .campus-ribbon-inner {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
 .app-topbar {
   position: sticky;
   top: 0;

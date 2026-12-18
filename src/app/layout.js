@@ -23,9 +23,9 @@ export const metadata = {
     template: "%s · AIET Bus Tracking",
   },
   description:
-    "Live GPS tracking for Avanthi Institute of Engineering & Technology (AIET) college buses in Visakhapatnam. Students see their bus on the map with a live ETA to their boarding stop.",
+    "Live GPS tracking for Avanthi Institute of Engineering and Technology, Tagarapuvalasa (AIET) college buses in Visakhapatnam. Students see their bus on the map with a live ETA to their boarding stop.",
   applicationName: "AIET Bus Tracking",
-  keywords: ["AIET", "Bus Tracking", "Avanthi Institute", "Visakhapatnam", "College Bus", "Live ETA"],
+  keywords: ["AIET", "Bus Tracking", "Avanthi Institute", "Tagarapuvalasa", "Visakhapatnam", "College Bus", "Live ETA"],
   icons: {
     icon: "/icon.svg",
   },

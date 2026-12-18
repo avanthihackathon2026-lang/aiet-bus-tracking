@@ -120,6 +120,97 @@
   gap: 9px;
 }
 
+/* ── Campus identity highlight ─────────────────────────────── */
+.campusCard {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.34) 0%,
+    rgba(14, 116, 144, 0.16) 55%,
+    rgba(22, 163, 74, 0.2) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 30px -22px rgba(0, 0, 0, 0.9);
+}
+.campusIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.6), rgba(37, 99, 235, 0.32));
+  border: 1px solid rgba(191, 219, 254, 0.48);
+  color: #eff6ff;
+}
+.campusText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.campusName {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.campusMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #bfdbfe;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.campusMeta svg {
+  flex: none;
+  color: #93c5fd;
+}
+.campusCardLight {
+  background: linear-gradient(135deg, #eef4ff 0%, #ecfdf5 100%);
+  border-color: #c7d9fb;
+  box-shadow: var(--shadow-xs);
+}
+.campusCardLight .campusIcon {
+  background: linear-gradient(145deg, #2563eb, #1d4ed8);
+  border-color: transparent;
+  color: #fff;
+}
+.campusCardLight .campusName {
+  color: var(--ink);
+}
+.campusCardLight .campusMeta {
+  color: var(--brand-strong);
+}
+.campusCardLight .campusMeta svg {
+  color: var(--green-strong);
+}
+.campusDesktop {
+  display: none;
+}
+.campusMobile {
+  display: flex;
+  margin-bottom: 18px;
+}
+@media (min-width: 1024px) {
+  .campusDesktop {
+    display: flex;
+  }
+  .campusMobile {
+    display: none;
+  }
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -168,20 +259,6 @@
     0 36px 70px -32px rgba(0, 0, 0, 0.8);
 }
 
-.playerCaption {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 11px;
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--on-navy-muted);
-}
-.playerCaption svg {
-  flex: none;
-  color: #93c5fd;
-}
-
 .portalRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -220,8 +297,11 @@
   .headline {
     font-size: clamp(26px, 2.6vw, 35px);
   }
-  .playerCaption {
-    margin-top: 8px;
+  .campusCard {
+    padding: 9px 11px;
+  }
+  .campusName {
+    font-size: 13px;
   }
 }
 

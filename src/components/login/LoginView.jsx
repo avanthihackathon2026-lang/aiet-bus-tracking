@@ -16,7 +16,7 @@ import {
   Info,
   Lock,
   Mail,
-  Satellite,
+  MapPin,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -27,7 +27,7 @@ import { useAuth } from "@/components/providers/AuthProvider";
 import { getDemoAccounts } from "@/lib/authService";
 import { requestPasswordReset } from "@/lib/authService";
 import { DEMO_PASSWORD } from "@/lib/demoSeed";
-import { ROLE_HOME } from "@/lib/constants";
+import { CAMPUS_TITLE, ROLE_HOME } from "@/lib/constants";
 import styles from "./LoginView.module.css";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,6 +50,23 @@ function PortalCue({ tone = "dark", icon: Icon, title, path, description, accent
           <span className={styles.portalPath}>{path}</span>
         </span>
         <span className={styles.portalSub}>{description}</span>
+      </span>
+    </div>
+  );
+}
+
+function CampusHighlight({ light = false, className = "" }) {
+  return (
+    <div className={`${styles.campusCard} ${light ? styles.campusCardLight : ""} ${className}`.trim()}>
+      <span className={styles.campusIcon} aria-hidden="true">
+        <GraduationCap size={19} strokeWidth={2.2} />
+      </span>
+      <span className={styles.campusText}>
+        <span className={styles.campusName}>{CAMPUS_TITLE}</span>
+        <span className={styles.campusMeta}>
+          <MapPin size={13} strokeWidth={2.2} aria-hidden="true" />
+          AIET College Transport · Visakhapatnam
+        </span>
       </span>
     </div>
   );
@@ -246,8 +263,10 @@ export default function LoginView() {
             </span>
           </div>
 
+          <CampusHighlight className={styles.campusDesktop} />
+
           <div className={styles.brandCopy}>
-            <p className={styles.eyebrow}>AIET College Transport · Visakhapatnam</p>
+            <p className={styles.eyebrow}>Live college bus tracking</p>
             <h1 className={styles.headline}>
               Know exactly <span className={styles.headlineAccent}>where your bus is.</span>
             </h1>
@@ -261,10 +280,6 @@ export default function LoginView() {
             <div className={styles.playerFrame}>
               <RouteAnimationPlayer />
             </div>
-            <p className={styles.playerCaption}>
-              <Satellite size={13} strokeWidth={2.2} aria-hidden="true" />
-              Route preview rendered with Remotion · live positions update every 3 s after sign-in
-            </p>
           </div>
 
           <div className={styles.portalRow}>
@@ -286,7 +301,7 @@ export default function LoginView() {
           </div>
 
           <div className={styles.brandFoot}>
-            <span>Avanthi Institute of Engineering &amp; Technology</span>
+            <span>AIET Transport Office</span>
             <span className={styles.footDot} aria-hidden="true" />
             <span>OpenMoji · unDraw · Lucide · Remotion</span>
           </div>
@@ -307,6 +322,8 @@ export default function LoginView() {
               </span>
             )}
           </div>
+
+          <CampusHighlight light className={styles.campusMobile} />
 
           <header className={styles.formHead}>
             <p className={styles.formEyebrow}>{isForgot ? "Account recovery" : "Sign in"}</p>

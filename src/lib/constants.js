@@ -2,8 +2,9 @@
 
 export const APP_NAME = "AIET Bus Tracking";
 export const APP_TAGLINE = "Live college bus tracking for AIET";
-export const INSTITUTION = "Avanthi Institute of Engineering & Technology";
+export const INSTITUTION = "Avanthi Institute of Engineering and Technology";
 export const INSTITUTION_SHORT = "AIET";
+export const CAMPUS_TITLE = "Avanthi Institute of Engineering and Technology, Tagarapuvalasa";
 export const CAMPUS_ADDRESS = "Tagarapuvalasa, Bheemunipatnam, Visakhapatnam, Andhra Pradesh 531162";
 
 // Campus location (from the official Google Maps pin)

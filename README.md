@@ -1,6 +1,6 @@
 # AIET Bus Tracking
 
-Live college bus tracking for **Avanthi Institute of Engineering & Technology (AIET), Visakhapatnam** — a per-bus Trip Console for drivers, a live ETA dashboard for students, an all-buses fleet map, and Driver Details CRUD for the transport office.
+Live college bus tracking for **Avanthi Institute of Engineering and Technology, Tagarapuvalasa** (AIET), Visakhapatnam — a per-bus Trip Console for drivers, a live ETA dashboard for students, an all-buses fleet map, and Driver Details CRUD for the transport office.
 
 **Live app:** https://aiet-bus-tracking.vercel.app · **Repo:** https://github.com/avanthihackathon2026-lang/aiet-bus-tracking
 

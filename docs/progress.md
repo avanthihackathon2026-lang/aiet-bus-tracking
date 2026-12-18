@@ -86,6 +86,7 @@ Last updated: 2026-12-18
 | Real-device GPS (phone browser geolocation) | ⏳ | Requires manual test on a phone after deploy |
 | Firebase RTDB live path | ✅ | Real RTDB verified end to end: bus session → `/api/live-buses` → Admin SDK → public read; direct anonymous RTDB writes denied |
 | Bus Console footer cleanup | ✅ | Removed backend transport labels ("Secure live channel · Firebase Realtime Database", etc.) from the driver UI; status now shows only trip state + last-sent time |
+| Campus identity highlight | ✅ | "Avanthi Institute of Engineering and Technology, Tagarapuvalasa" shown in a highlighted campus card on the login page (desktop brand panel + mobile) and a campus ribbon on interior pages; login route-preview caption removed |
 
 ## Phase 7 — Production
 
