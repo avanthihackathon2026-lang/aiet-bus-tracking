@@ -1,0 +1,29 @@
+{
+  "name": "aiet-bus-tracking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIET Bus Tracking — live college bus tracking for Avanthi Institute of Engineering & Technology",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@remotion/player": "^4.0.550",
+    "@supabase/supabase-js": "^2.120.1",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.3",
+    "pg": "^8.23.1"
+  }
+}

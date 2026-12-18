@@ -1,0 +1,660 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Top control bar ─────────────────────────────────────── */
+.controlBar {
+  padding: 18px 20px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 18px 26px;
+  align-items: center;
+}
+
+.busIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.busBadge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+}
+
+.busIdentityText {
+  min-width: 0;
+}
+
+.busNumberRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.busNumber {
+  font-size: 25px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.routeName {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.driverBlock {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.driverText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.driverEyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.driverName {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.driverPhone {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.driverLink {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.controlActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.pillRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tripPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tripPillIdle {
+  composes: tripPill;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+.tripPillLive {
+  composes: tripPill;
+  background: var(--green-soft);
+  color: var(--green-strong);
+  border-color: var(--green-line);
+}
+.tripPillWait {
+  composes: tripPill;
+  background: var(--amber-soft);
+  color: var(--amber-strong);
+  border-color: var(--amber-line);
+}
+
+.pillDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.pillDotPulse {
+  animation: dotPulse 1.6s ease-out infinite;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.controlFoot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.controlFoot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.controlFoot svg {
+  color: var(--muted-2);
+  flex: none;
+}
+
+.demoStrip {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.demoHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.demoHead span:last-child {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+.demoTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.demoFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #16a34a);
+  transition: width 0.6s linear;
+}
+
+/* ── Alerts ──────────────────────────────────────────────── */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alertBody {
+  flex: 1;
+  min-width: 0;
+}
+.alertBody p {
+  margin-top: 2px;
+}
+.alertClose {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -3px -4px 0 0;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+}
+.alertClose:hover {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.07);
+}
+
+/* ── Mobile tabs ─────────────────────────────────────────── */
+.mobileTabs {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+}
+.mobileTabs button {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* ── Main grid ───────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.mapCard,
+.listCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(440px, calc(100vh - 356px), 720px);
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px 13px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.cardTitle {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.cardSub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+  padding-top: 2px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+.mapWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── Student list ────────────────────────────────────────── */
+.listTools {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.listTools input {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.listScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 10px 12px;
+  overscroll-behavior: contain;
+}
+
+.stopGroup {
+  padding: 8px 4px 2px;
+}
+.stopGroup + .stopGroup {
+  margin-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.stopHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 8px;
+}
+.stopSeq {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-line);
+  color: var(--amber-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.stopName {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.stopCount {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+  background: var(--surface-3);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.studentRows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studentRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  transition: background-color 0.14s ease;
+}
+.studentRow:hover {
+  background: var(--surface-2);
+}
+
+.studentAvatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  color: var(--brand-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.studentInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.3;
+}
+.studentName {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studentMeta {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.callBtn {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--green-soft);
+  border: 1px solid var(--green-line);
+  color: var(--green-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.callBtn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  text-decoration: none;
+}
+
+.noPhone {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+.emptyWrap {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 10px;
+}
+
+/* ── Trust note ──────────────────────────────────────────── */
+.trustNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 0 4px;
+}
+.trustNote svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--green);
+}
+
+/* ── Loading skeleton ────────────────────────────────────── */
+.skeletonBar {
+  height: 132px;
+  border-radius: var(--r-card);
+}
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+  gap: 16px;
+}
+.skeletonMap {
+  height: 480px;
+  border-radius: var(--r-card);
+}
+.skeletonList {
+  height: 480px;
+  border-radius: var(--r-card);
+}
+
+.fatalCard {
+  max-width: 560px;
+  margin: 28px auto;
+  padding: 8px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.fatalCard h1 {
+  font-size: 22px;
+}
+.fatalCard p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 42ch;
+}
+.fatalActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .controlBar {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .controlActions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .pillRow {
+    justify-content: flex-start;
+  }
+  .controlFoot {
+    padding-top: 2px;
+    border-top: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .grid,
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+  .mobileTabs {
+    display: grid;
+  }
+  .mobileHidden {
+    display: none !important;
+  }
+  .mapCard,
+  .listCard {
+    height: auto;
+  }
+  .mapWrap {
+    flex: none;
+    height: min(60vh, 480px);
+    min-height: 340px;
+  }
+  .listScroll {
+    flex: none;
+    overflow: visible;
+    max-height: none;
+  }
+  .listCard {
+    overflow: visible;
+  }
+  .skeletonMap,
+  .skeletonList {
+    height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .controlBar {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .driverBlock {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px dashed var(--line);
+  }
+  .controlActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .pillRow {
+    justify-content: flex-start;
+  }
+  .actionRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .actionRow > :only-child {
+    grid-column: 1 / -1;
+  }
+  .actionRow .btn {
+    width: 100%;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .cardHead {
+    padding: 13px 14px 11px;
+  }
+  .cardSub {
+    display: none;
+  }
+  .legend {
+    display: none;
+  }
+  .listTools {
+    padding: 10px 12px;
+  }
+  .listScroll {
+    padding: 4px 6px 10px;
+  }
+  .busNumber {
+    font-size: 22px;
+  }
+  .busBadge {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+  }
+  .studentRow {
+    padding: 8px 4px;
+  }
+  .callBtn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
