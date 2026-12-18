@@ -2,6 +2,8 @@
 
 Live college bus tracking for **Avanthi Institute of Engineering & Technology (AIET), Visakhapatnam** — a per-bus Trip Console for drivers, a live ETA dashboard for students, an all-buses fleet map, and Driver Details CRUD for the transport office.
 
+**Live app:** https://aiet-bus-tracking.vercel.app · **Repo:** https://github.com/avanthihackathon2026-lang/aiet-bus-tracking
+
 ## What it does
 
 | Route | Who it's for | What it does |
@@ -15,8 +17,8 @@ Live college bus tracking for **Avanthi Institute of Engineering & Technology (A
 Live GPS updates flow every **3 seconds** through:
 
 1. `POST /api/live-buses` — verifies the Supabase session + bus ownership, then writes `/live_buses/{busId}` with the Firebase Admin SDK.
-2. Direct Firebase Realtime Database client write (when `NEXT_PUBLIC_FIREBASE_DATABASE_URL` is configured).
-3. Local fallback channel (`localStorage` + `BroadcastChannel`) so the demo still works in two tabs before Firebase RTDB is set up.
+2. Direct Firebase Realtime Database client write (fallback when the server writer is unavailable; RTDB rules deny anonymous writes, so this normally stays unused).
+3. Local fallback channel (`localStorage` + `BroadcastChannel`) as a last-resort preview/offline mode.
 
 ## Tech stack
 
@@ -42,7 +44,7 @@ Live GPS updates flow every **3 seconds** through:
    | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser + server | Public Supabase project values |
    | `SUPABASE_SERVICE_ROLE_KEY` | Seed/verify scripts only | Never exposed to the browser |
    | `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` | Schema/seed scripts only | Direct Postgres connection for `supabase/schema.sql` |
-   | `NEXT_PUBLIC_FIREBASE_*` | Browser | Firebase web app config; include `NEXT_PUBLIC_FIREBASE_DATABASE_URL` once RTDB exists |
+   | `NEXT_PUBLIC_FIREBASE_*` | Browser | Firebase web app config, including `NEXT_PUBLIC_FIREBASE_DATABASE_URL` (Singapore RTDB) |
    | `FIREBASE_SERVICE_ACCOUNT_KEY` | Server (`/api/live-buses`) | Service-account JSON on one line; without it the API returns `503` and the client falls back |
 
    The app runs in **preview mode** with local demo data if Supabase keys are absent.
@@ -109,7 +111,9 @@ With the dev server running on port `3100` and Google Chrome installed:
 
 ```bash
 node scripts/checks/check-login.mjs
+node scripts/checks/check-login-mobile.mjs
 node scripts/checks/check-auth.mjs
+node scripts/checks/check-firebase.mjs   # real RTDB path; run with: node --env-file=.env scripts/checks/check-firebase.mjs
 node scripts/checks/check-bus.mjs
 node scripts/checks/check-student.mjs
 node scripts/checks/check-fleet.mjs
@@ -117,7 +121,9 @@ node scripts/checks/check-drivers.mjs
 node scripts/checks/check-mobile.mjs
 ```
 
-`check-drivers.mjs` and `check-auth.mjs` sign in with the seeded accounts against the real Supabase project (`check-drivers.mjs` creates/renames/deletes temporary test drivers and restores the initial bus mapping as it goes).
+Run the browser checks one at a time (they share one headless Chrome debugging port). `check-drivers.mjs` and `check-auth.mjs` sign in with the seeded accounts against the real Supabase project (`check-drivers.mjs` creates/renames/deletes temporary test drivers and restores the initial bus mapping as it goes). `check-firebase.mjs` verifies the live GPS API against the real Firebase RTDB and removes its test frame.
+
+`check-bus.mjs`, `check-student.mjs`, `check-fleet.mjs`, `check-mobile.mjs`, and `check-auth.mjs` need the `NEXT_PUBLIC_FIREBASE_*` and `FIREBASE_SERVICE_ACCOUNT_KEY` variables from `.env` (they read/write RTDB test frames with the service account and clean up after themselves).
 
 ## Deployment notes (Vercel)
 
@@ -125,6 +131,8 @@ node scripts/checks/check-mobile.mjs
 - Add the variables from `.env.example` in **Project → Settings → Environment Variables**; `.env` is git-ignored.
 - `FIREBASE_SERVICE_ACCOUNT_KEY` is server-only and must be added to Vercel for the secure GPS API path.
 - Keep the Supabase Storage bucket `driver-photos` public and the RLS policies from `supabase/schema.sql` in place.
+- Firebase RTDB (`asia-southeast1`) rules: whole tree locked (`".read": false`, `".write": false`) except `live_buses` with `".read": true`, `".write": false`. Never allow anonymous writes — the Admin SDK in `/api/live-buses` bypasses rules securely.
+- Add `FIREBASE_SERVICE_ACCOUNT_KEY` as a single-line JSON value to Vercel (it contains `\n` escapes inside `private_key`) and restart/redeploy after changing env vars.
 
 ## Attribution
 

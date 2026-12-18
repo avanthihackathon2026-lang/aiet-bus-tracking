@@ -102,7 +102,9 @@ Path: `/live_buses/{busId}` (active telemetry frame)
 ```
 `source` is `"gps"` for real browser geolocation, `"demo"` for the built-in demo drive simulator. Driver metadata is always joined from Supabase `drivers` via `buses.driver_id` (not stored in RTDB).
 
-**Local fallback channel:** until Firebase keys/database URL are configured, `src/lib/liveBusService.js` transparently uses the same payload shape in `localStorage` (`aiet.live_buses.v1`) + a `BroadcastChannel("aiet-live-buses")`, so two tabs (driver → student/fleet) still update live every 3 s in the local demo.
+**Deployment:** Firebase project `aiet-bus-tracking` (Spark plan), Realtime Database in Singapore (`asia-southeast1`), URL `https://aiet-bus-tracking-default-rtdb.asia-southeast1.firebasedatabase.app`. Security rules lock the whole tree except **public read on `/live_buses`**; anonymous writes are denied (`401`), so every write goes through the Firebase Admin SDK in `/api/live-buses` (which verifies the caller's Supabase JWT + bus ownership first).
+
+**Local fallback channel:** when Firebase keys/database URL are absent or an RTDB write fails, `src/lib/liveBusService.js` transparently uses the same payload shape in `localStorage` (`aiet.live_buses.v1`) + a `BroadcastChannel("aiet-live-buses")`, so two tabs (driver → student/fleet) still update live every 3 s in the local demo.
 
 *(Map renders **Boarding Point Pins** from Supabase `stops` joined with students assigned to each stop—keeping the map clean with one pin per boarding point rather than per student.)*
 

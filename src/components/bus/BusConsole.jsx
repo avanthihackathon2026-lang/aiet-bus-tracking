@@ -10,7 +10,6 @@ import {
   MapPinOff,
   Navigation,
   Phone,
-  Satellite,
   Search,
   ShieldCheck,
   Sparkles,
@@ -29,12 +28,6 @@ import { buildRouteMetrics, isValidCoord, simulateTelemetry } from "@/lib/geo";
 import { DEMO_SIM_DURATION_MS, GPS_BROADCAST_INTERVAL_MS } from "@/lib/constants";
 import { initials, prettyPhone, telHref, timeAgo } from "@/lib/format";
 import styles from "./BusConsole.module.css";
-
-const TRANSPORT_LABEL = {
-  local: "Demo channel · syncs live across tabs on this device",
-  server: "Secure live channel · Firebase Realtime Database",
-  "firebase-direct": "Direct live channel · Firebase Realtime Database",
-};
 
 function formatCountdown(ms) {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -73,7 +66,6 @@ export default function BusConsole() {
   const [gpsError, setGpsError] = useState(null);
   const [dismissedGps, setDismissedGps] = useState(false);
   const [publishError, setPublishError] = useState(null);
-  const [transport, setTransport] = useState(null);
   const [lastSentAt, setLastSentAt] = useState(null);
   const [demoProgress, setDemoProgress] = useState(0);
   const [demoComplete, setDemoComplete] = useState(false);
@@ -175,13 +167,12 @@ export default function BusConsole() {
 
   const publishFrame = useCallback(async (frame) => {
     try {
-      const res = await publishLiveBus({
+      await publishLiveBus({
         busId: frame.busId,
         payload: frame,
         accessToken: accessTokenRef.current,
       });
       tripRef.current.lastFrame = frame;
-      setTransport(res.transport);
       setPublishError(null);
       setLastSentAt(frame.updatedAt);
       return true;
@@ -293,7 +284,6 @@ export default function BusConsole() {
       setGpsStatus("idle");
       setDemoProgress(0);
       setDemoComplete(false);
-      setTransport(null);
       setLastSentAt(null);
       setStarting(false);
 
@@ -340,7 +330,6 @@ export default function BusConsole() {
     cur.gpsOk = false;
     setTripMode("gps");
     setGpsStatus("waiting");
-    setTransport(null);
     setLastSentAt(null);
     setStarting(false);
     try {
@@ -521,7 +510,6 @@ export default function BusConsole() {
   }
 
   const remainingMs = Math.max(0, DEMO_SIM_DURATION_MS * (1 - demoProgress));
-  const transportText = transport ? TRANSPORT_LABEL[transport] || "Live channel" : "Connecting…";
 
   return (
     <AppShell>
@@ -637,10 +625,6 @@ export default function BusConsole() {
             </span>
             {isLiveTrip ? (
               <>
-                <span>
-                  <Satellite size={15} aria-hidden="true" />
-                  {transportText}
-                </span>
                 <span>
                   <CheckCircle2 size={15} aria-hidden="true" />
                   {lastSentAt ? `Last sent ${timeAgo(lastSentAt, now)}` : "Waiting for first update…"}

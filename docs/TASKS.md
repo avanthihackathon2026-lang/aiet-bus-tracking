@@ -12,8 +12,8 @@
 - [x] Initialize Next.js (JavaScript) project with ESLint and clean folder structure (`src/app`, `src/components`, `src/lib`)
 - [x] Install dependencies (`leaflet`, `@supabase/supabase-js`, `firebase`, `firebase-admin`, `remotion`, `@remotion/player`, `lucide-react`) and configure `.env.example`
 - [x] Configure Supabase project (Auth, PostgreSQL schema, Storage bucket for driver photos, RLS policies)
-- [ ] Configure Firebase Realtime Database (`/live_buses/{busId}` rules & client setup) — project + web app created; RTDB instance, rules, and service account pending
-- [ ] Push initial scaffold to GitHub and verify Vercel deployment pipeline
+- [x] Configure Firebase Realtime Database (`/live_buses/{busId}` rules & client setup): project `aiet-bus-tracking`, RTDB in Singapore (`asia-southeast1`), locked rules with public read on `/live_buses` only, service account in `.env`
+- [x] Push initial scaffold to GitHub and verify Vercel deployment pipeline — repo `avanthihackathon2026-lang/aiet-bus-tracking`, deployed at https://aiet-bus-tracking.vercel.app
 
 ## Phase 2: Database Schema & Seed Data (10 AIET Buses)
 - [x] Create Supabase tables: `profiles`, `drivers` (standalone CRUD entity), `buses` (linked to per-bus auth user + fixed route), `stops`, `students`
@@ -42,9 +42,9 @@
 - [x] Automated route checks via Chrome DevTools Protocol (`scripts/checks/check-*.mjs`): login, auth guards, bus, student, fleet, drivers, mobile
 - [x] Verify RLS & access boundaries for bus vs. student vs. admin (`scripts/verify-rls.mjs`)
 - [x] Production build (`npm run build`)
-- [ ] Create Firebase Realtime Database + rules + service account; verify `/api/live-buses` writes to RTDB
+- [x] Create Firebase Realtime Database + rules + service account; verify `/api/live-buses` writes to RTDB (`scripts/checks/check-firebase.mjs`)
 - [ ] Test 3-second GPS updates on real mobile browsers (Android Chrome / iOS Safari) and handle permission/offline states
-- [ ] Deploy final MVP to Vercel and verify production environment variables
+- [x] Deploy final MVP to Vercel and verify production environment variables (`https://aiet-bus-tracking.vercel.app`; `serverWriterConfigured: true`, auth + live driver→student/fleet flows verified)
 
 ## Future Scope (v2 Backlog)
 - [ ] Push notification when bus is 5 minutes away from student's stop

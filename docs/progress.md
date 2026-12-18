@@ -15,10 +15,10 @@ Last updated: 2026-12-18
 | Supabase project `aiet-bus-tracking` (Mumbai `ap-south-1`) | ✅ | Healthy / Nano · ref `wpgflgxdildvycxhexsb` |
 | Supabase API keys in `.env` | ✅ | URL, anon key, service-role key (git-ignored) |
 | Firebase project `aiet-bus-tracking` + web app | ✅ | Web config captured in `.env`; Spark plan |
-| Firebase Realtime Database (`/live_buses`) + rules | ⏳ | Pending console setup; app uses the local live channel until configured |
-| Firebase service account (server writer) | ⏳ | Pending; `/api/live-buses` returns 503 until configured (client falls back) |
-| GitHub repository + first push | ⏳ | Workspace is not a git repo yet; do after local demo sign-off |
-| Vercel project + env vars + deploy | ⏳ | After GitHub push |
+| Firebase Realtime Database (`/live_buses`) + rules | ✅ | RTDB in Singapore (`asia-southeast1`); rules lock the tree except public read on `/live_buses`; anonymous writes denied (401) |
+| Firebase service account (server writer) | ✅ | `FIREBASE_SERVICE_ACCOUNT_KEY` in `.env` + Vercel; `/api/live-buses` reports `serverWriterConfigured: true` and writes with the Admin SDK |
+| GitHub repository + first push | ✅ | Public repo `avanthihackathon2026-lang/aiet-bus-tracking`; `main` pushed |
+| Vercel project + env vars + deploy | ✅ | `aiet-bus-tracking` on Vercel Hobby → https://aiet-bus-tracking.vercel.app |
 
 ## Phase 2 — Foundation
 
@@ -39,12 +39,12 @@ Last updated: 2026-12-18
 | Step | Status | Notes |
 | --- | --- | --- |
 | Supabase browser client + preview fallback | ✅ | `src/lib/supabaseClient.js` — tab-scoped `sessionStorage` auth |
-| Firebase RTDB client | ✅ | `src/lib/firebaseClient.js` (auto-detects config; inert until keys added) |
+| Firebase RTDB client | ✅ | `src/lib/firebaseClient.js` (configured with web app keys + RTDB URL from env) |
 | Shared geo / ETA helpers | ✅ | `src/lib/geo.js` (Haversine, projection, ETA, statuses, demo simulator) |
 | Live bus service (API → RTDB → local channel) | ✅ | `src/lib/liveBusService.js`; local channel = `localStorage` + `BroadcastChannel` |
 | Auth service + AuthProvider | ✅ | `src/lib/authService.js`, `src/components/providers/AuthProvider.jsx` (multi-tab as different roles) |
 | Data service (Supabase + preview) | ✅ | `src/lib/dataService.js` (buses, stops, students, drivers CRUD, `setDriverBusAssignment`, photo upload) |
-| `/api/live-buses` server route | ✅ | GET status + POST JWT/ownership validation; returns 503 without Firebase Admin config (verified) |
+| `/api/live-buses` server route | ✅ | GET status + POST JWT/ownership validation; live Admin SDK writes verified (`check-firebase.mjs`, `check-auth.mjs`) |
 
 ## Phase 4 — Login & Demo-First App
 
@@ -60,7 +60,7 @@ Last updated: 2026-12-18
 | Driver Details CRUD (`/drivers`) | ✅ | Verified admin + bus role + mobile (`check-drivers.mjs`) with real Supabase RLS |
 | Auth redirects + API fallback | ✅ | `check-auth.mjs` (admin/bus01/student01, guards, sign-out, GET/POST 503) |
 | Lint (`npx eslint src`) | ✅ | 0 errors |
-| Production build (`npm run build`) | 🔄 | Run before deploy |
+| Production build (`npm run build`) | ✅ | Passed on Next.js 16.5.3 (9 routes, `/api/live-buses` dynamic) |
 
 ## Phase 5 — Database (Supabase)
 
@@ -84,22 +84,22 @@ Last updated: 2026-12-18
 | Driver model: one fixed bus per driver | ✅ | Reassigning releases old bus; delete leaves bus "Needs a driver"; bus role locked to own bus |
 | End-to-end live demo (driver → student/fleet) | ✅ | Two windows as different roles; demo drive moves marker + ETA; End Trip; stale >30 s |
 | Real-device GPS (phone browser geolocation) | ⏳ | Requires manual test on a phone after deploy |
-| Firebase RTDB live path | ⏳ | Pending Firebase RTDB + service account; local channel is the active transport today |
+| Firebase RTDB live path | ✅ | Real RTDB verified end to end: bus session → `/api/live-buses` → Admin SDK → public read; direct anonymous RTDB writes denied |
+| Bus Console footer cleanup | ✅ | Removed backend transport labels ("Secure live channel · Firebase Realtime Database", etc.) from the driver UI; status now shows only trip state + last-sent time |
 
 ## Phase 7 — Production
 
 | Step | Status | Notes |
 | --- | --- | --- |
-| Firebase RTDB + rules + service account key in `.env` + Vercel | ⏳ | Next after local sign-off |
-| README (setup, demo accounts, scripts, attribution) | ⏳ | |
-| GitHub repository + push | ⏳ | |
-| Vercel project + production env vars + deploy | ⏳ | |
-| Production verification (login + live demo on deployed URL) | ⏳ | |
+| Firebase RTDB + rules + service account key in `.env` + Vercel | ✅ | RTDB Singapore; rules lock all except public read on `/live_buses`; env vars set for Production + Preview |
+| README (setup, demo accounts, scripts, attribution) | ✅ | `README.md` covers stack, env vars, checks, attribution; `public/ATTRIBUTION.md` lists assets |
+| GitHub repository + push | ✅ | `avanthihackathon2026-lang/aiet-bus-tracking` (`main`) |
+| Vercel project + production env vars + deploy | ✅ | Project `aiet-bus-tracking` (Hobby); GitHub integration auto-deploys `main` |
+| Production verification (login + live demo on deployed URL) | ✅ | https://aiet-bus-tracking.vercel.app — auth/route guards (`check-auth.mjs`), driver→student live ETA + RTDB frames (`check-student.mjs`), fleet + admin live view (`check-fleet.mjs`) |
 
 ---
 
 ## Next Up
 
-1. Create Firebase Realtime Database + rules + service account, wire keys into `.env` (and Vercel later), verify `/api/live-buses` POST writes to RTDB.
-2. Add `README.md`, run production build, clean temporary scripts.
-3. Create GitHub repo, push, import into Vercel, add env vars, deploy and verify production.
+1. Manual real-phone test of **Start Trip** (browser geolocation permission, GPS accuracy, screen-lock behaviour) on Android Chrome / iOS Safari against the production URL.
+2. Optional polish: custom domain, PWA/install prompt, wake-lock guidance for drivers, production analytics (Vercel Speed Insights).

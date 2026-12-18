@@ -144,7 +144,7 @@ export function subscribeLiveBuses(onData) {
 
 /**
  * Publish a telemetry frame for the logged-in bus.
- * Returns { transport: "server" | "firebase-direct" | "local" }.
+ * Returns { transport: "server" | "firebase-direct" | "local" } (diagnostic only; not shown in the UI).
  */
 export async function publishLiveBus({ busId, payload, accessToken }) {
   const frame = {
